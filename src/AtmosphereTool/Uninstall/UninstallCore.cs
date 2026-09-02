@@ -1,7 +1,6 @@
 ﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 using AtmosphereTool.Helpers;
-using AtmosphereTool.Views;
 using Microsoft.Win32;
 
 namespace AtmosphereTool.Uninstall

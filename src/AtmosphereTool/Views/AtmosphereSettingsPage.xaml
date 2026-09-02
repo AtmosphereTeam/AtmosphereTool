@@ -8,7 +8,7 @@
     xmlns:vm="using:AtmosphereTool.ViewModels"
     xmlns:helpers="using:AtmosphereTool.Helpers"
     mc:Ignorable="d">
-    <ScrollView Padding="10,0,10,24">
+    <ScrollView Padding="0,0,10,20">
         <Grid x:Name="ContentArea">
             <StackPanel>
                 <StackPanel>
@@ -129,12 +129,18 @@
                                 </controls:SettingsCard.HeaderIcon>
                                 <Button Name="RepairComponents" Tag="RepairComponents" Content="Repair Windows Components" Click="RepairWindowsClick"/>
                             </controls:SettingsCard>
-                            <controls:SettingsCard x:Name="UninstallAtmosphereHeader" Header="Uninstall Atmosphere" Visibility="Collapsed">
+                            <controls:SettingsCard x:Name="RAMSYSHeader" Header="Atmosphere RAM Optimizations" Description="Atmosphere RAM Optimizations Can Sometimes Mess With Some Applications.">
+                                <controls:SettingsCard.HeaderIcon>
+                                    <FontIcon Glyph="&#xEEA0;"/>
+                                </controls:SettingsCard.HeaderIcon>
+                                <ToggleSwitch x:Name="ToggleRAMSYS" Tag="ToggleRAMSYS"/>
+                            </controls:SettingsCard>
+                            <!--controls:SettingsCard x:Name="UninstallAtmosphereHeader" Header="Uninstall Atmosphere">
                                 <controls:SettingsCard.HeaderIcon>
                                     <FontIcon Glyph="&#xE7A7;"/>
                                 </controls:SettingsCard.HeaderIcon>
                                 <Button Name="RemoveOS" Tag="RemoveOS" Content="Uninstall" Click="UninstallAtmosphereClick"/>
-                            </controls:SettingsCard>
+                            </controls:SettingsCard-->
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
                 </StackPanel>

@@ -111,7 +111,7 @@ public partial class App : Application
         File.WriteAllText(Path.Combine(programData, "AtmosphereTool\\Logs\\Crash.marker"), "Crash marker created at " + DateTime.Now + $"\n Crash trace: {e.Exception} \n\n{e.Message}");
     }
 
-    public bool IsRunningAtmosphereOS = RegistryHelper.Read("HKLM", "SOFTWARE\\AME\\Playbooks\\Applied\\{8BBB362C-858B-41D9-A9EA-83A4B9669C43}", "Version") != null;
+    public bool IsRunningAtmosphereOS = (RegistryHelper.Read("HKLM", "SOFTWARE\\AME\\Playbooks\\Applied\\{8bbb362c-858b-41d9-a9ea-83a4b9669c43}", "SelectedOptions") as string[] ?? []).Length >= 0;
 
     protected async override void OnLaunched(LaunchActivatedEventArgs args)
     {

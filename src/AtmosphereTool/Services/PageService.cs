@@ -22,6 +22,7 @@ public class PageService : IPageService
         // You have to add namespace if you want to register without viewmodel
         Configure("AtmosphereTool.FeaturePages.GeneralConfig", typeof(GeneralConfig));
         Configure("AtmosphereTool.FeaturePages.InterfaceTweaks", typeof(InterfaceTweaks));
+        Configure("AtmosphereTool.Views.PerformancePage", typeof(PerformancePage));
     }
 
     public Type GetPageType(string key)

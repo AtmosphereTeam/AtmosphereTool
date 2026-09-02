@@ -133,6 +133,7 @@ public sealed partial class ShellPage : Page
             new() { DisplayName = "Start Menu", Key = "WinStartMenu", Page = typeof(AtmosphereSettingsPage) },
             new() { DisplayName = "Translucent Flyouts", Key = "TranslucentFlyouts", Page = typeof(AtmosphereSettingsPage) },
             new() { DisplayName = "Mica Explorer", Key = "MicaExplorer", Page = typeof(AtmosphereSettingsPage) },
+            new() { DisplayName = "RAMSYS", Key = "RAMSYS", Page = typeof(AtmosphereSettingsPage) },
             new() { DisplayName = "Alt Tab", Key = "AltTab", Page = typeof(InterfaceTweaks) },
             new() { DisplayName = "Extract", Key = "Extract", Page = typeof(InterfaceTweaks) },
             new() { DisplayName = "Debloat Send To", Key = "DebloatSendTo", Page = typeof(InterfaceTweaks) },

@@ -9,7 +9,7 @@
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     mc:Ignorable="d">
 
-    <ScrollView Padding="10,0,10,24">
+    <ScrollView Padding="0,0,10,20">
         <Grid x:Name="ContentArea">
             <StackPanel>
                 <Border Background="#222C6f" BorderBrush="#526cfe" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,8,0,8">

@@ -239,4 +239,7 @@
   <data name="Shell_InterfaceTweaks.Content" xml:space="preserve">
     <value>Interface Tweaks</value>
   </data>
+  <data name="Shell_Performance.Content" xml:space="preserve">
+    <value>Performance</value>
+  </data>
 </root>

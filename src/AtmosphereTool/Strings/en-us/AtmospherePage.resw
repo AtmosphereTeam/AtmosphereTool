@@ -171,6 +171,9 @@
   <data name="AtmosphereUIModsHeader" xml:space="preserve">
     <value>Atmosphere UI Modifications</value>
   </data>
+  <data name="UninstallPrivilege" xml:space="preserve">
+    <value>AtmosphereTool needs to relaunch as TrustedInstaller. Do you want to continue?</value>
+  </data>
   <data name="HibernationHeader" xml:space="preserve">
     <value>Hibernation</value>
   </data>

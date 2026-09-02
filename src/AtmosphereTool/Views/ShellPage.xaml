@@ -66,6 +66,11 @@
                         <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE977;"/>
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <!--NavigationViewItem x:Name="Shell_Performance" x:Uid="Shell_Performance" helpers:NavigationHelper.NavigateTo="AtmosphereTool.Views.PerformancePage" IsEnabled="{x:Bind helpers:AdminHelper.IsAdministrator}" >
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xEC4A;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem-->
                 <NavigationViewItemSeparator/>
                 <NavigationViewItem x:Name="Shell_GeneralConfig" x:Uid="Shell_GeneralConfig" helpers:NavigationHelper.NavigateTo="AtmosphereTool.FeaturePages.GeneralConfig" IsEnabled="{x:Bind helpers:AdminHelper.IsAdministrator}">
                     <NavigationViewItem.Icon>

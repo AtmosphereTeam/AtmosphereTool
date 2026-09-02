@@ -131,6 +131,6 @@ public sealed partial class MainPage : Page
     {
         using var identity = WindowsIdentity.GetCurrent();
         var principal = new WindowsPrincipal(identity);
-        return principal.IsInRole(WindowsBuiltInRole.Administrator);
+        return principal.IsInRole(WindowsBuiltInRole.Administrator) || identity.IsSystem;
     }
 }

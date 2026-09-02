@@ -1,6 +1,5 @@
 ﻿using System.Diagnostics;
 using System.Security.Principal;
-using Microsoft.UI.Xaml;
 
 namespace AtmosphereTool.Helpers;
 public static class AdminHelper
@@ -42,6 +41,8 @@ public static class AdminHelper
     {
         using var identity = WindowsIdentity.GetCurrent();
         var principal = new WindowsPrincipal(identity);
-        return principal.IsInRole(WindowsBuiltInRole.Administrator);
+        return principal.IsInRole(WindowsBuiltInRole.Administrator) || identity.IsSystem;
     }
+
+    public static bool IsRunningAsSystem() { return WindowsIdentity.GetCurrent().IsSystem; }
 }

@@ -216,7 +216,7 @@
     <value>Süsteemi tööaeg</value>
   </data>
   <data name="Loading" xml:space="preserve">
-    <value>Laadib...</value>
+    <value>Laeb...</value>
   </data>
   <data name="AdminWarningButton.Content" xml:space="preserve">
     <value>Taaskäivita Administraatorina</value>
@@ -238,5 +238,8 @@
   </data>
   <data name="Shell_InterfaceTweaks.Content" xml:space="preserve">
     <value>UI Muudatused</value>
+  </data>
+  <data name="Shell_Performance.Content" xml:space="preserve">
+    <value>Performance</value>
   </data>
 </root>

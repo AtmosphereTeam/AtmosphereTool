@@ -19,6 +19,9 @@
 	<WindowsPackageType>None</WindowsPackageType>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Uninstall\UninstallCore.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <None Remove="Assets\AtmosphereTool.png" />
     <None Remove="Assets\Copilot.png" />
     <None Remove="Assets\Recall.png" />
@@ -32,6 +35,7 @@
     <None Remove="Uninstall\Cleanup.cmd" />
     <None Remove="Update\Updater.ps1" />
     <None Remove="Views\LogsView.xaml" />
+    <None Remove="Views\PerformancePage.xaml" />
     <None Remove="Views\ProgressPage.xaml" />
     <None Remove="Views\UninstallProgressPage.xaml" />
   </ItemGroup>
@@ -60,6 +64,9 @@
   </ItemGroup>
   <ItemGroup>
     <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Uninstall\UninstallCore.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
@@ -96,6 +103,9 @@
     <None Update="appsettings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <Page Update="Views\PerformancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Update="SubPages\DebloatSendTo.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>

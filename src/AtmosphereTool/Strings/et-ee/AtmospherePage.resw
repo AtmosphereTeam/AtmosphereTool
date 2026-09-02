@@ -171,6 +171,9 @@
   <data name="AtmosphereUIModsHeader" xml:space="preserve">
     <value>Atmosphere UI Modifikatsioonid</value>
   </data>
+  <data name="UninstallPrivilege" xml:space="preserve">
+    <value>AtmosphereTool peab taaskäivituma TrustedInstaller-ina. Kas soovite jätkata? </value>
+  </data>
   <data name="HibernationHeader" xml:space="preserve">
     <value>Võime salvestada tööseisundit ja lülitada arvuti välja</value>
   </data>

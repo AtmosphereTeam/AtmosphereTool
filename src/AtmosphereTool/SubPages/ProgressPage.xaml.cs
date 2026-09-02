@@ -71,7 +71,7 @@ public sealed partial class ProgressPage : Page
             {
                 FinalStatusIcon.Glyph = "\uE7BA"; // Warning
                 FinalStatusIcon.Foreground = new SolidColorBrush(Colors.Orange);
-                FinalStatusText.Text = "Atmosphere is partially installed. Please contact our team or re-apply AtmosphereOS playbook";
+                FinalStatusText.Text = "Atmosphere is partially installed. Please talk to a developer or re-apply AtmosphereOS playbook";
             }
             else
             {

@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Security.Principal;
 using System.ServiceProcess;
 
 namespace AtmosphereTool.Helpers;
@@ -8,6 +9,7 @@ public partial class RunAsTi()
 {
     private const string SE_DEBUG_NAME = "SeDebugPrivilege";
     private const string SE_IMPERSONATE_NAME = "SeImpersonatePrivilege";
+    private const int TokenPrimary = 1;
 
     [LibraryImport("advapi32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -28,6 +30,13 @@ public partial class RunAsTi()
     [LibraryImport("kernel32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool CloseHandle(IntPtr hObject);
+
+    [LibraryImport("kernel32.dll")]
+    private static partial uint WTSGetActiveConsoleSessionId();
+
+    [LibraryImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool ProcessIdToSessionId(uint dwProcessId, out uint pSessionId);
 
     [LibraryImport("advapi32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -143,6 +152,23 @@ public partial class RunAsTi()
         throw new Exception($"{name} not found");
     }
 
+    private static int GetWinlogonInActiveSession()
+    {
+        uint activeSession = WTSGetActiveConsoleSessionId();
+
+        foreach (var p in Process.GetProcessesByName("winlogon"))
+        {
+            if (ProcessIdToSessionId((uint)p.Id, out uint sessionId))
+            {
+                if (sessionId == activeSession)
+                    return p.Id;
+            }
+        }
+
+        throw new Exception("No winlogon instance in active session found.");
+    }
+
+
     private static void ImpersonateSystem()
     {
         var pid = GetProcessIdByName("winlogon");
@@ -220,4 +246,49 @@ public partial class RunAsTi()
             LogHelper.LogError($"Error: {ex.Message}");
         }
     }
+
+    public static void RunAsSystem(string arguments = "")
+    {
+        try
+        {
+            if (WindowsIdentity.GetCurrent().IsSystem)
+                return;
+
+            EnablePrivilege(SE_DEBUG_NAME);
+            EnablePrivilege(SE_IMPERSONATE_NAME);
+
+            int pid = GetWinlogonInActiveSession();
+
+            IntPtr hProcess = OpenProcess(PROCESS_QUERY_INFORMATION, false, pid);
+            if (hProcess == IntPtr.Zero)
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+
+            if (!OpenProcessToken(hProcess, MAXIMUM_ALLOWED, out var hToken))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+
+            if (!DuplicateTokenEx(hToken, MAXIMUM_ALLOWED, IntPtr.Zero, SecurityImpersonation, TokenPrimary, out var hPrimaryToken))
+            {
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+            }
+
+            var si = new STARTUPINFO();
+            si.cb = Marshal.SizeOf(si);
+            si.lpDesktop = "Winsta0\\Default";
+
+            string exePath = Process.GetCurrentProcess().MainModule!.FileName!;
+            string cmdLine = $"\"{exePath}\" {arguments}";
+
+            if (!CreateProcessWithTokenW(hPrimaryToken, LOGON_WITH_PROFILE, null, cmdLine, CREATE_UNICODE_ENVIRONMENT, IntPtr.Zero, null, ref si, out PROCESS_INFORMATION pi))
+            {
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+            }
+
+            Environment.Exit(0);
+        }
+        catch (Exception ex)
+        {
+            LogHelper.LogError($"RunAsSystem Error: {ex.Message}");
+        }
+    }
+
 };

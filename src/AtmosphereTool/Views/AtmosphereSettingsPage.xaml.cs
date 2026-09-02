@@ -53,6 +53,7 @@ public sealed partial class AtmosphereSettingsPage : Page
                 { "ConfigServices", ConfigServicesHeader },
                 { "ConfigTelemetry", ConfigTelemetryHeader },
                 { "RepairWindows", RepairWindowsHeader },
+                { "RAMSYS", RAMSYSHeader },
             };
 
             if (elementMap.TryGetValue(target, out var element))
@@ -61,9 +62,11 @@ public sealed partial class AtmosphereSettingsPage : Page
                 if (element is SettingsCard card)
                 {
                     if (element == MicaExplorerHeader ||
+                        element == TranslucentFlyoutsHeader ||
                         element == ConfigServicesHeader ||
                         element == ConfigTelemetryHeader ||
-                        element == RepairWindowsHeader)
+                        element == RepairWindowsHeader ||
+                        element == RAMSYSHeader)
                     { _ = HighlightBorderAsync(card, TroubleshootingHeader); }
                     else { _ = HighlightBorderAsync(card, AtmosphereConfigHeader); }
                 }
@@ -117,6 +120,7 @@ public sealed partial class AtmosphereSettingsPage : Page
         var usersid = RegistryHelper.GetCurrentUserSid();
         OldContextMenu.Visibility = Environment.OSVersion.Version.Build > 22000 ? Visibility.Visible : Visibility.Collapsed;
         OldContextMenu.IsOn = RegistryHelper.Read("HKU", $"{usersid}\\Software\\Classes\\CLSID\\{{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}}\\InprocServer32", "(Default)") != null;
+        ToggleRAMSYS.IsOn = RegistryHelper.Read("HKLM", "SOFTWARE\\Atmosphere", "RAMSYS") as int? == 1;
         // Resubscribe
         ToggleUpdates.Toggled += AutomaticUpdates;
         AtmosphereUI.Toggled += ToggleUIModification;
@@ -125,6 +129,7 @@ public sealed partial class AtmosphereSettingsPage : Page
         ToggleVBS.Toggled -= ToggledVBS;
         ToggleStartMenu.Toggled += ToggleStartMenuModifications;
         OldContextMenu.Toggled += ToggleOldContextMenu;
+        ToggleRAMSYS.Toggled += AtmosRAMOptimizationsToggled;
     }
     private void LocalizeControls()
     {
@@ -153,8 +158,8 @@ public sealed partial class AtmosphereSettingsPage : Page
         Telemetry.Content = _localizationHelper.GetLocalizedString("Telemetry");
         RepairWindowsHeader.Header = _localizationHelper.GetLocalizedString("RepairWindowsHeader");
         RepairComponents.Content = _localizationHelper.GetLocalizedString("RepairComponents");
-        UninstallAtmosphereHeader.Header = _localizationHelper.GetLocalizedString("UninstallAtmosphereHeader");
-        RemoveOS.Content = _localizationHelper.GetLocalizedString("RemoveOS");
+        // UninstallAtmosphereHeader.Header = _localizationHelper.GetLocalizedString("UninstallAtmosphereHeader");
+        // RemoveOS.Content = _localizationHelper.GetLocalizedString("RemoveOS");
     }
     private async void ToggleWinDefender(object sender, RoutedEventArgs e)
     {
@@ -468,9 +473,16 @@ public sealed partial class AtmosphereSettingsPage : Page
         LogHelper.LogInfo("Repair Windows Clicked");
         await CommandHelper.StartInCmd("C:\\Windows\\AtmosphereDesktop\\8. Troubleshooting\\Repair Windows Components.cmd", true, true, false);
     }
-    private void UninstallAtmosphereClick(object sender, RoutedEventArgs e)
+    private async void UninstallAtmosphereClick(object sender, RoutedEventArgs e)
     {
         LogHelper.LogInfo("Uninstall Atmosphere Clicked");
+
+        if (!AdminHelper.IsRunningAsSystem())
+        {
+            await ShowConfirmationDialogAsync("UninstallAtmosphereHeader", "UninstallPrivilege");
+            RunAsTi.RunAsSystem();
+        }
+
         if (App.MainWindow.Content is ShellPage shellPage)
         {
             shellPage.AddBreadcrumb(new Folder { Name = "Uninstall", Page = typeof(UninstallProgressPage) });
@@ -497,6 +509,21 @@ public sealed partial class AtmosphereSettingsPage : Page
             RegistryHelper.AddOrUpdate("HKLM", "SOFTWARE\\AME\\Playbooks\\Applied\\{8bbb362c-858b-41d9-a9ea-83a4b9669c43}", "SelectedOptions", options, "REG_MULTI_SZ");
         }
     }
+    private async void AtmosRAMOptimizationsToggled(object sender, RoutedEventArgs e)
+    {
+        var toggle = (ToggleSwitch)sender;
+        if (toggle.IsOn)
+        {
+            await CommandHelper.StartInPowershell("Register-ScheduledTask -TaskName RAMSYS -Xml (Get-Content \"C:\\Windows\\AtmosphereModules\\Other\\RAMSYS.xml\" -Raw) -Force", true);
+            RegistryHelper.AddOrUpdate("HKLM", "SOFTWARE\\Atmosphere", "RAMSYS", 1, "REG_DWORD"); 
+        }
+        else
+        {
+            await CommandHelper.StartInPowershell("Unregister-ScheduledTask -TaskName RAMSYS -Confirm:$false -ErrorAction SilentlyContinue");
+            RegistryHelper.AddOrUpdate("HKLM", "SOFTWARE\\Atmosphere", "RAMSYS", 0, "REG_DWORD");
+        }
+    }
+
     private void ShowInfoDialog(string titleKey, string contentKey)
     {
         var title = _localizationHelper.GetLocalizedString(titleKey);

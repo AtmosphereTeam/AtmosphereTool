@@ -11,7 +11,7 @@
     <Page.Resources>
         <converter:LevelToBrushConverter x:Key="LevelToBrushConverter"/>
     </Page.Resources>
-    <ScrollView Padding="24,14,24,50">
+    <ScrollView Padding="0,0,10,50">
         <Grid x:Name="ContentArea" MinHeight="100">
             <StackPanel>
                 <TextBlock x:Name="CurrentLog" FontSize="24" FontWeight="SemiBold"/>

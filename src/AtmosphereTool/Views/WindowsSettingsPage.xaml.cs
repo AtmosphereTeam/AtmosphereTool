@@ -550,7 +550,7 @@ public sealed partial class WindowsSettingsPage : Page
     {
         if (App.MainWindow.Content is ShellPage shellPage)
         {
-            shellPage.RootFrame.Navigate(typeof(SubPages.UninstallProgressPage));
+            shellPage.RootFrame.Navigate(typeof(SubPages.ProgressPage));
         }
     }
 }

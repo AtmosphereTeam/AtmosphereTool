@@ -97,8 +97,8 @@ public sealed partial class GeneralConfig : Page
         ToggleRecall.IsOn = RegistryHelper.Read("HKLM", "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "DisableAIDataAnalysis") == null;
         ToggleCopilot.IsOn = RegistryHelper.Read("HKU", $"{usersid}\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "TurnOffWindowsCopilot") == null;
         ToggleUpdates.IsOn = RegistryHelper.Read("HKLM", "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "AUOptions") == null;
-        ToggleBackgroundApps.IsOn = RegistryHelper.Read("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications", "GlobalUserDisabled") as int? == 1 && RegistryHelper.Read("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "BackgroundAppGlobalToggle") as int? == 0;
-        ToggleDeliveryOptimizations.IsOn = RegistryHelper.Read("HKLM", "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "DODownloadMode") as int? == 0;
+        ToggleBackgroundApps.IsOn = RegistryHelper.Read("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications", "GlobalUserDisabled") as int? != 1 && RegistryHelper.Read("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "BackgroundAppGlobalToggle") as int? != 0;
+        ToggleDeliveryOptimizations.IsOn = RegistryHelper.Read("HKLM", "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "DODownloadMode") as int? != 0;
         ToggleFSOAndGameBar.IsOn = RegistryHelper.Read("HKLM", "SOFTWARE\\Microsoft\\PolicyManager\\default\\ApplicationManagement\\AllowGameDVR", "value") as int? == 0;
         TogglePhoneLink.IsOn = RegistryHelper.Read("HKLM", "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer", "SettingsPageVisibility") is string hiddenpages && hiddenpages.Split(';').Contains("mobile-devices-addphone");
         using var sc = new ServiceController("WSearch");
@@ -233,14 +233,14 @@ public sealed partial class GeneralConfig : Page
         if (toggle.IsOn)
         {
             LogHelper.LogInfo("Background Apps Toggled On");
-            RegistryHelper.AddOrUpdate("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications", "GlobalUserDisabled", 1, "REG_DWORD");
-            RegistryHelper.AddOrUpdate("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "BackgroundAppGlobalToggle", 0, "REG_DWORD");
+            RegistryHelper.Delete("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications", "GlobalUserDisabled");
+            RegistryHelper.Delete("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "BackgroundAppGlobalToggle");
         }
         else
         {
             LogHelper.LogInfo("Background Apps Toggled Off");
-            RegistryHelper.Delete("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications", "GlobalUserDisabled");
-            RegistryHelper.Delete("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "BackgroundAppGlobalToggle");
+            RegistryHelper.AddOrUpdate("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications", "GlobalUserDisabled", 1, "REG_DWORD");
+            RegistryHelper.AddOrUpdate("HKU", $"{usersid}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "BackgroundAppGlobalToggle", 0, "REG_DWORD");
         }
     }
 
@@ -285,11 +285,11 @@ public sealed partial class GeneralConfig : Page
         var toggle = (ToggleSwitch)sender;
         if (toggle.IsOn)
         {
-            RegistryHelper.AddOrUpdate("HKLM", "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "DODownloadMode", 0, "REG_DWORD");
+            RegistryHelper.Delete("HKLM", "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "DODownloadMode");
         }
         else
         {
-            RegistryHelper.Delete("HKLM", "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "DODownloadMode");
+            RegistryHelper.AddOrUpdate("HKLM", "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "DODownloadMode", 0, "REG_DWORD");
         }
     }
 

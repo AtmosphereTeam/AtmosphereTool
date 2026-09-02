@@ -204,7 +204,7 @@
   <data name="MicaExplorer" xml:space="preserve">
     <value>Mica Explorer</value>
   </data>
-  <data name="Translucent Flyouts" xml:space="preserve">
+  <data name="TranslucentFlyouts" xml:space="preserve">
     <value>Translucent Flyouts</value>
   </data>
   <data name="AltTab" xml:space="preserve">
@@ -263,5 +263,8 @@
   </data>
   <data name="OldVolumeFlyout" xml:space="preserve">
     <value>Vana Heli Menüü</value>
+  </data>
+  <data name="RAMSYS" xml:space="preserve">
+    <value>RAMSYS</value>
   </data>
 </root>

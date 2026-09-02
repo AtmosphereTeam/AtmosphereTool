@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="AtmosphereTool.Views.PerformancePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AtmosphereTool.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:AtmosphereTool.ViewModels"
+    xmlns:helpers="using:AtmosphereTool.Helpers"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    mc:Ignorable="d">
+
+    <ScrollView Padding="0,0,10,20">
+        <Grid x:Name="ContentArea">
+            <StackPanel>
+                <!-- work in progress ig, dont have ideas of what to add. -->
+                <controls:SettingsCard x:Name="NVMeSSDDriver" Header="Enable the New NVMe SSD Driver" Description="The New NVMe SSD Driver Can Improve Performance But It's Experimental. If Any Issues Start Happening Disable This Tweak.">
+                    <controls:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xEDA2;"/>
+                    </controls:SettingsCard.HeaderIcon>
+                    <ToggleSwitch x:Name="ToggleNVMeSSDDriver" Tag="ToggleNVMeSSDDriver"/>
+                </controls:SettingsCard>
+                <controls:SettingsCard x:Name="AtmosRAMOptimization" Header="Atmosphere RAM Optimizations" Description="Atmosphere RAM Optimizations Can Lower RAM Usage up to 3x Times" Margin="0,5,0,0">
+                    <controls:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xEEA0;"/>
+                    </controls:SettingsCard.HeaderIcon>
+                    <ToggleSwitch x:Name="ToggleAtmosRAMOptimization" Tag="ToggleAtmosRAMOptimization"/>
+                </controls:SettingsCard>
+            </StackPanel>
+        </Grid>
+    </ScrollView>
+</Page>
